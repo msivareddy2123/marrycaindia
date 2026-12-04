@@ -1,9 +1,11 @@
 [{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.marrycaindia.app",
-        "sha256_cert_fingerprints": ["48:52:A7:12:DE:53:4C:E4:AF:7E:B0:7D:0B:0D:D1:E7:33:04:51:7A:F2:71:91:E4:12:16:48:B9:FE:BD:CF:34"]
-      }
-    }]
-
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.marrycaindia.app",
+    "sha256_cert_fingerprints": [
+      "48:52:A7:12:DE:53:4C:E4:AF:7E:B0:7D:0B:0D:D1:E7:33:04:51:7A:F2:71:91:E4:12:16:48:B9:FE:BD:CF:34",
+      "2C:53:CD:FE:E4:B7:80:89:42:BF:F5:5A:4D:29:45:71:AF:D1:D8:18:09:9E:F9:FB:78:D5:04:AD:0F:E9:25:EE"
+    ]
+  }
+}]
