@@ -145,7 +145,7 @@ var RX=/^(?=.*[A-Za-z])(?=.*[0-9]).{8,64}$/;
 window.MCI_AUTH=true;
 function say(t,ok){var m=g('gm');m.style.color=ok?'#14532D':'#B3261E';m.textContent=t;}
 if(!(window.supabase&&window.supabase.createClient)){g('gp').textContent='Could not load. Please check your internet and refresh.';return;}
-sb=window.supabase.createClient("https://xfrknlyzvhxobgdkzxjq.supabase.co","sb_publishable_t56bJBI5xkFtajxydTiN4w_qlu-4nx3",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+sb=window.supabase.createClient("https://xfrknlyzvhxobgdkzxjq.supabase.co","sb_publishable_t56bJBI5xkFtajxydTiN4w_qlu-4nx3",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:function(n,t,f){return f();}}});
 window.mciSB=sb;
 function setMode(m){mode=m;g('gf').style.display='block';g('gew').style.display='block';g('gcw').style.display='none';g('gpw').style.display='block';g('gp2').value='';say('');
 if(m==='login'){g('gp').textContent='Log in with your email and password.';g('gpl').textContent='Password';g('gp2').autocomplete='current-password';g('gb').textContent='Log in';g('gfg').textContent='Forgot password?';}
