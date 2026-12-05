@@ -160,9 +160,10 @@ uid=user.id;window.__mciUser=user;window.__mciProf=r.data;
 if(window.mciBoot)window.mciBoot(r.data,user);
 open_();});}
 sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY'){recovering=true;setMode('newpw');}});
-sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;
+var gdone=false;setTimeout(function(){if(!gdone&&g('gate')){gdone=true;setMode('login');say('The server is not answering. Please check your internet, or try again in a minute.');}},8000);
+sb.auth.getSession().then(function(r){if(gdone)return;gdone=true;var s=r.data&&r.data.session;
 if(recovering){setMode('newpw');return;}
-if(s&&s.user){enter(s.user);}else setMode('login');}).catch(function(){setMode('login');});
+if(s&&s.user){enter(s.user);}else setMode('login');}).catch(function(){if(gdone&&g('gb')&&g('gb').textContent==='Log in')return;gdone=true;setMode('login');});
 g('gs').onchange=function(){g('gp2').type=this.checked?'text':'password';};
 g('gfg').onclick=function(e){e.preventDefault();
 if(mode==='login'){setMode('forgot');}
